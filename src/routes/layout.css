@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+
+:global(:root) {
+	color-scheme: light;
+	--bg-1: #f4fbff;
+	--bg-2: #dff2ff;
+	--panel: #ffffffcc;
+	--text: #0f2940;
+	--muted: #3f627d;
+	--link: #0d7fd6;
+	--link-hover: #0663ab;
+}
+
+:global(body) {
+	min-height: 100vh;
+	margin: 0;
+	background:
+		radial-gradient(circle at 15% 15%, #ffffff 0%, #ffffff80 22%, transparent 55%),
+		linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+	color: var(--text);
+	font-family:
+		'Inter',
+		'Segoe UI',
+		system-ui,
+		sans-serif;
+}
+
+:global(a) {
+	color: var(--link);
+}
+
+:global(a:hover) {
+	color: var(--link-hover);
+}
+
+:global(h1) {
+	color: #0b3a5d;
+}
+
+:global(p) {
+	color: var(--muted);
+}
