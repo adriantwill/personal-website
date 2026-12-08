@@ -1,42 +1,50 @@
 @import 'tailwindcss';
 
-:global(:root) {
-	color-scheme: light;
-	--bg-1: #f4fbff;
-	--bg-2: #dff2ff;
-	--panel: #ffffffcc;
-	--text: #0f2940;
-	--muted: #3f627d;
-	--link: #0d7fd6;
-	--link-hover: #0663ab;
+@custom-variant compact (@media (max-width: 60rem));
+@custom-variant narrow (@media (max-width: 42rem));
+
+@theme inline {
+	--color-canvas: var(--bg);
+	--color-surface: var(--surface);
+	--color-edge: var(--border);
+	--color-ink: var(--text);
+	--color-muted: var(--muted);
+	--color-accent: var(--accent);
+	--color-tint: var(--tint);
+	--font-mono: var(--mono);
 }
 
-:global(body) {
-	min-height: 100vh;
-	margin: 0;
-	background:
-		radial-gradient(circle at 15% 15%, #ffffff 0%, #ffffff80 22%, transparent 55%),
-		linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+:root {
+	color-scheme: light dark;
+	--bg: #eff8ff;
+	--surface: #f9fdff;
+	--border: #c7e0f2;
+	--text: #12263a;
+	--muted: #48677f;
+	--accent: #2674aa;
+	--tint: #e1f0fc;
+	--dot: #cfe5f5;
+	--mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+	font-family: Inter, 'Segoe UI', system-ui, sans-serif;
 	color: var(--text);
-	font-family:
-		'Inter',
-		'Segoe UI',
-		system-ui,
-		sans-serif;
+	background: var(--bg);
 }
 
-:global(a) {
-	color: var(--link);
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #101a24;
+		--surface: #162431;
+		--border: #30475a;
+		--text: #e5f2fb;
+		--muted: #a1b9cb;
+		--accent: #79bdf0;
+		--tint: #1d3346;
+		--dot: #233747;
+	}
 }
 
-:global(a:hover) {
-	color: var(--link-hover);
-}
-
-:global(h1) {
-	color: #0b3a5d;
-}
-
-:global(p) {
-	color: var(--muted);
+body { margin: 0; background: radial-gradient(circle, var(--dot) 1px, transparent 1px) 0 0 / 24px 24px; }
+@layer base {
+	a:hover { color: var(--accent); }
+	a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 }
