@@ -7,7 +7,7 @@ export const projects = [
 		stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'RunPod']
 	},
 	{
-		repo: 'FlashcardModel',
+		repo: 'flashcard-model',
 		title: 'Flashcard Model',
 		description: "Fine-tuned Qwen3-VL-8B on educational slides to generate study questions from text and images. A GPU inference service supplies the questions for Study Sesh.",
 		stack: ['Python', 'PyTorch', 'QLoRA', 'Hugging Face PEFT']
@@ -39,11 +39,43 @@ export const projects = [
 ];
 
 export const work = [
-	{ company: 'General Dynamics', role: 'Data Scientist/Machine Learning Engineer', dates: 'Sep 2025 – Present' },
-	{ company: 'Los Alamos National Laboratory', role: 'Post-Bacc Software Engineer', dates: 'May 2025 – Sep 2025' },
-	{ company: 'Los Alamos National Laboratory', role: 'Summer Software Engineering Intern', dates: 'May 2022 – Aug 2024' },
-	{ company: 'Arizona State University', role: 'CSE 310 Data Structures and Algorithms Teaching Assistant', dates: 'Jan 2024 – May 2024' },
+	{ company: 'General Dynamics', role: 'Data Scientist/Machine Learning Engineer', dates: 'Sep 2025 - Present' },
+	{ company: 'Los Alamos National Laboratory', role: 'Post-Bacc Software Engineer', dates: 'May 2025 - Sep 2025' },
+	{ company: 'Los Alamos National Laboratory', role: 'Software Engineering Intern', dates: 'Summers 2022, 2023, 2024' },
+	{ company: 'Arizona State University', role: 'Data Structures and Algorithms Teaching Assistant', dates: 'Jan 2024 - May 2024' },
 ];
 
-// Add your public contact email here when ready.
+export const classGroups = [
+	{
+		subject: 'Math',
+		courses: [
+			'MAT 243 - Discrete Mathematical Structures',
+			'MAT 266 - Calculus for Engineers II',
+			'MAT 267 - Calculus for Engineers III',
+			'MAT 343 - Applied Linear Algebra',
+			'IEE 380 - Probability and Statistics for Engineering Problem Solving'
+		]
+	},
+	{
+		subject: 'Machine Learning',
+		courses: [
+			'CSE 471 - Introduction to AI',
+			'CSE 472 - Social Media Mining',
+			'CSE 475 - Foundations of Machine Learning',
+			'CSE 476 - Natural Language Processing'
+		]
+	},
+	{
+		subject: 'Computer Science',
+		courses: [
+			'CSE 310 - Data Structures and Algorithms',
+			'CSE 330 - Operating Systems',
+			'CSE 340 - Principles of Programming Languages',
+			'CSE 365 - Information Assurance',
+			'CSE 412 - Database Management',
+			'CSE 478 - Foundations of Data Visualization',
+		]
+	}
+];
+
 export const email = 'jobs@adrianwill.com';

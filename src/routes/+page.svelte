@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from "svelte";
 	import favicon from "#lib/assets/favicon.svg";
-	import { email, projects, work } from "#lib/portfolio.ts";
+	import { classGroups, email, projects, work } from "#lib";
 
 	const github = "https://github.com/adriantwill";
 	const sections = ["About", "Projects", "Work", "Education"];
@@ -30,7 +30,7 @@
 							top >= 0 &&
 							top < window.innerHeight
 						);
-					}) ?? "Education";
+					}) ?? sections[sections.length - 1];
 				return;
 			}
 			active =
@@ -95,7 +95,7 @@
 	class="fixed inset-y-0 left-0 z-2 flex w-54 flex-col border-r border-edge bg-surface px-5 pt-10 pb-6.5 compact:sticky compact:inset-x-0 compact:bottom-auto compact:w-full compact:flex-row compact:items-center compact:justify-between compact:border-r-0 compact:border-b compact:py-2.5"
 >
 	<a
-		class="flex w-fit items-center gap-3"
+		class="flex w-fit shrink-0 items-center gap-3"
 		href="#about"
 		aria-label="Adrian Will, overview"
 	>
@@ -105,7 +105,7 @@
 		>
 	</a>
 	<nav
-		class="mt-13 grid gap-1 compact:mt-0 compact:flex"
+		class="mt-13 grid gap-1 compact:mt-0 compact:flex narrow:flex-wrap narrow:justify-end"
 		aria-label="Main navigation"
 	>
 		{#each sections as section}
@@ -159,7 +159,10 @@
 					Data science and machine learning at
 					General Dynamics
 				</p>
-				<p>Arizona State University Alum</p>
+				<p>
+					Arizona State University computer
+					science alum
+				</p>
 			</div>
 		</div>
 		<svg
@@ -307,29 +310,61 @@
 				Education
 			</h2>
 		</header>
-		<ul
-			class="divide-y divide-edge rounded-xs border border-edge bg-surface"
-		>
-			<li
-				class="flex items-baseline justify-between gap-4 px-6 py-5 narrow:flex-col narrow:gap-2 narrow:p-4.5"
+		<div class="border border-edge bg-surface p-5 sm:px-7">
+			<div
+				class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1"
 			>
-				<div>
-					<h3
-						class="text-xl leading-snug font-semibold tracking-tighter"
-					>
-						Arizona State University
-					</h3>
-					<p class="mt-1 text-muted">
-						Bachelor of Science in Computer
-						Science
-					</p>
-				</div>
+				<h3
+					class="text-2xl font-semibold tracking-tight"
+				>
+					Arizona State University
+				</h3>
 				<time
 					class="font-mono text-xs text-muted"
 					datetime="2025-05">May 2025</time
 				>
-			</li>
-		</ul>
+			</div>
+			<p class="mt-1 text-muted">
+				Bachelor of Science in Computer Science
+			</p>
+			<section
+				id="classes"
+				class="mt-7 max-w-3xl scroll-mt-20"
+				aria-labelledby="classes-title"
+			>
+				<h4
+					id="classes-title"
+					class="mb-2 font-mono text-sm font-medium uppercase tracking-widest text-accent"
+				>
+					Classes
+				</h4>
+				<dl class="divide-y divide-edge">
+					{#each classGroups as group}
+						<div
+							class="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-5"
+						>
+							<dt
+								class="font-semibold"
+							>
+								{group.subject}
+							</dt>
+							<dd>
+								<ul
+									class="space-y-1 text-muted"
+								>
+									{#each group.courses as course}
+										<li
+										>
+											{course}
+										</li>
+									{/each}
+								</ul>
+							</dd>
+						</div>
+					{/each}
+				</dl>
+			</section>
+		</div>
 	</section>
 	<footer
 		class="mt-16 border-t border-edge pt-5.5 pb-8 text-sm text-muted"
